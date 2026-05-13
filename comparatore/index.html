@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Comparativo – Patologie</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #F4F6F8;
+      color: #2C2C2C;
+    }
+
+    /* HEADER */
+    header {
+      background: #1F3A5F;
+      color: #fff;
+      padding: 18px;
+      font-size: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* ICONA MENU */
+    #menuIcon {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      font-size: 26px;
+      cursor: pointer;
+      z-index: 1001;
+      color: white;
+    }
+
+    /* OVERLAY */
+    #menuOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+    }
+
+    /* MENU LATERALE */
+    #sideMenu {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 260px;
+      height: 100%;
+      background: #1F3A5F;
+      padding: 20px;
+      box-sizing: border-box;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+      transition: left 0.3s ease;
+      z-index: 1002;
+    }
+
+    .sideMenuHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    #sideMenu h3 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    #closeIcon {
+      color: #ffffff;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #sideMenu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      font-size: 16px;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    #sideMenu a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* CONTENUTO */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    /* GRID PATOLGIE */
+    .scheda-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .scheda-card {
+      flex: 1;
+      min-width: 260px;
+      background: #fff;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: center;
+    }
+
+    .scheda-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .scheda-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      padding: 15px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ICONA MENU -->
+  <div id="menuIcon" onclick="openMenu()">☰</div>
+
+  <!-- OVERLAY -->
+  <div id="menuOverlay" onclick="closeMenu()"></div>
+
+  <!-- MENU LATERALE -->
+  <div id="sideMenu">
+    <div class="sideMenuHeader">
+      <h3>Menu</h3>
+      <span id="closeIcon" onclick="closeMenu()">✕</span>
+    </div>
+
+    <a href="/index.html">🏠 Home</a>
+    <a href="/archivio/cartella_clinica.html">🗂 Cartella Clinica Professionale</a>
+    <a href="/comparatore/index.html">⚖️ Sistema Comparativo</a>
+    <a href="/settings.html">⚙️ Impostazioni</a>
+    <a href="/confronto-schede.html">🔍 Confronto Schede</a>
+    <a href="/privacy.html">🔒 Privacy</a>
+    <a href="/metodologia.html">📘 Metodologia</a>
+  </div>
+
+  <header>
+    Sistema Comparativo – Patologie
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Seleziona una Patologia</h2>
+      <p>Consulta, confronta e analizza i paradigmi sanitari.</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cerca una patologia..." onkeyup="filtraSchede()">
+      </div>
+
+      <div id="schedaLista" class="scheda-lista"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    Le informazioni hanno finalità esclusivamente educativa e comparativa.
+  </footer>
+
+  <script>
+    function openMenu() {
+      document.getElementById("sideMenu").style.left = "0";
+      document.getElementById("menuOverlay").style.display = "block";
+    }
+
+    function closeMenu() {
+      document.getElementById("sideMenu").style.left = "-300px";
+      document.getElementById("menuOverlay").style.display = "none";
+    }
+
+    /* GENERAZIONE DINAMICA DAL MOTORE */
+    function renderSchede() {
+      const lista = document.getElementById("schedaLista");
+      lista.innerHTML = "";
+
+      SCHEDE_REGISTRATE.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "scheda-card";
+
+        const img = `/img/patologie/${s.id}.png`;
+
+        card.innerHTML = `
+          <img src="${img}" onerror="this.src='/img/patologie/default.png'">
+          <div>${s.nome}</div>
+        `;
+
+        card.onclick = () => window.location.href = `/comparatore/${s.id}.html`;
+
+        lista.appendChild(card);
+      });
+    }
+
+    function filtraSchede() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".scheda-card");
+
+      cards.forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? "block" : "none";
+      });
+    }
+
+    renderSchede();
+  </script>
+
+  <script src="/js/motore_comparatore.js"></script>
+</body>
+</html>
